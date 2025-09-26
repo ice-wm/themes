@@ -409,7 +409,15 @@ and/or path (if you do not add path to icons to IconPath pref).
     }
 ....
 
-The default sizes of icons could be set in prefs with *IconSize options.
+The default sizes of icons could be set with the *IconSize options.
+Acceptable values are 16, 22, 24, 32, 48, 64 and 128. Note that
+menuIconSize must be similar to the menu font height, usually 16.
+When menuIconSize is equal to smallIconSize, it is cached.
+Furthermore, smallIconSize should be smaller than largeIconSize and
+largeIconSize should be smaller than hugeIconSize. Note that these
+also affect the icons that are read from the _NET_WM_ICON property
+from application windows. See the EWMH standard on page 28.
+
 
 [[other-buttons-and-backgrounds]]
 Other Buttons and Backgrounds
