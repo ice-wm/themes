@@ -10,7 +10,7 @@ IceWM Theme Creation Howto
 
 *Adam Pribyl, covex@lowlevel.cz* +
 MJ Ray, markj@stu.uea.ac.uk +
-Last updated for IceWM-3.9.0.
+Last updated for IceWM-4.0.0.
 
 toc::[]
 
@@ -20,11 +20,11 @@ What is an IceWM theme?
 
 An https://ice-wm.org[IceWM] theme is made up of these parts:
 
-* one or more theme files, including a "default.theme", which should
-specify all IceWM options related to appearance (color definitions) and
-behaviour, in the usual preferences format of "Option=Value" on each
-line; (some of the preferences/values are not allowed to change in theme
-specification)
+* one or more theme files that have a ".theme" extension. These
+specify IceWM options related to appearance and themable behaviour,
+in the usual `preferences` format of "Option=Value" per line.
+Only a third of the preferences can be changed in a theme specification.
+Always provide at least a "default.theme" file.
 * a collection of pixmaps (XPM and PNG files) which are used for
 building the window decorations;
 * a collection of pixmaps (XPM and PNG files) for cursors, special
@@ -559,9 +559,9 @@ or use RGBA hex format like `ColorApm="rgba:12/89/ef/cc"`.
 default.theme
 ~~~~~~~~~~~~~
 
-The *default.theme* file is actually another preferences file, just like
-`ICE-LIB/preferences`. There are three options which are customarily put
-at the top of default.theme:
+The *default.theme* file is similar to the `preferences` file, but it
+can only set the themable options.
+It starts with three theme description options:
 
 ....
         ThemeDescripton="description of theme"
@@ -569,10 +569,12 @@ at the top of default.theme:
         License="license type"
 ....
 
-and I encourage you to do the same. It can also be useful to add some
-comments (lines starting with a hash, #) to the top of the file,
-suggesting other resources (e.g. backdrops) that you think would go
-well with the theme.
+It can be useful to add comments (lines starting with a hash, #)
+to the top of the file, suggesting other resources (e.g. backdrops)
+that you think would go well with the theme.
+
+Multi-line options can be defined using backslash-newlines.
+However, this is unneeded, as lines have arbitrary length.
 
 Your default.theme file should set all options concerning appearance,
 whether you think they will be used or not. It should not interfere with

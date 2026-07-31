@@ -445,7 +445,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="paragraph">
 <p><strong>Adam Pribyl, <a href="mailto:covex@lowlevel.cz">covex@lowlevel.cz</a></strong><br>
 MJ Ray, <a href="mailto:markj@stu.uea.ac.uk">markj@stu.uea.ac.uk</a><br>
-Last updated for IceWM-3.9.0.</p>
+Last updated for IceWM-4.0.0.</p>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle" class="title">Table of Contents</div>
@@ -478,11 +478,11 @@ Last updated for IceWM-3.9.0.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>one or more theme files, including a "default.theme", which should
-specify all IceWM options related to appearance (color definitions) and
-behaviour, in the usual preferences format of "Option=Value" on each
-line; (some of the preferences/values are not allowed to change in theme
-specification)</p>
+<p>one or more theme files that have a ".theme" extension. These
+specify IceWM options related to appearance and themable behaviour,
+in the usual <code>preferences</code> format of "Option=Value" per line.
+Only a third of the preferences can be changed in a theme specification.
+Always provide at least a "default.theme" file.</p>
 </li>
 <li>
 <p>a collection of pixmaps (XPM and PNG files) which are used for
@@ -1116,9 +1116,9 @@ or use RGBA hex format like <code>ColorApm="rgba:12/89/ef/cc"</code>.</p>
 <div class="sect2">
 <h3 id="default.theme">default.theme</h3>
 <div class="paragraph">
-<p>The <strong>default.theme</strong> file is actually another preferences file, just like
-<code>ICE-LIB/preferences</code>. There are three options which are customarily put
-at the top of default.theme:</p>
+<p>The <strong>default.theme</strong> file is similar to the <code>preferences</code> file, but it
+can only set the themable options.
+It starts with three theme description options:</p>
 </div>
 <div class="literalblock">
 <div class="content">
@@ -1128,10 +1128,13 @@ at the top of default.theme:</p>
 </div>
 </div>
 <div class="paragraph">
-<p>and I encourage you to do the same. It can also be useful to add some
-comments (lines starting with a hash, #) to the top of the file,
-suggesting other resources (e.g. backdrops) that you think would go
-well with the theme.</p>
+<p>It can be useful to add comments (lines starting with a hash, #)
+to the top of the file, suggesting other resources (e.g. backdrops)
+that you think would go well with the theme.</p>
+</div>
+<div class="paragraph">
+<p>Multi-line options can be defined using backslash-newlines.
+However, this is unneeded, as lines have arbitrary length.</p>
 </div>
 <div class="paragraph">
 <p>Your default.theme file should set all options concerning appearance,
@@ -1197,7 +1200,7 @@ If you wish to improve this document, please send a message to
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2025-09-26 21:40:02 +0200
+Last updated 2026-08-01 00:36:55 +0200
 </div>
 </div>
 </body>
